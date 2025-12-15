@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import Snowfall from "react-snowfall"; // add this
 
 export const Projects = () => {
   // Navigation menu items
@@ -57,8 +58,23 @@ export const Projects = () => {
   ];
 
   return (
-    <div className="bg-white flex flex-col justify-center items-center w-full min-h-screen">
-      <div className="w-full max-w-[1728px] overflow-hidden">
+    <div className="relative bg-white flex flex-col justify-center items-center w-full min-h-screen">
+      {/* Snowfall background - same style as Home */}
+      <Snowfall
+        style={{
+          position: "fixed",
+          width: "100vw",
+          height: "100vh",
+          top: 0,
+          left: 0,
+          zIndex: 9999,
+          pointerEvents: "none",
+        }}
+        snowflakeCount={80}
+        color="rgba(255,255,255,0.9)"
+      />
+
+      <div className="w-full max-w-[1728px] overflow-hidden relative z-10">
         {/* 🧭 Navigation Bar - Aligned with Home Page */}
         <nav className="w-full flex justify-center pt-8 sm:pt-10 px-4 sm:px-6">
           <div className="w-full max-w-[700px] bg-black rounded-[60px] border border-[#524d4d] flex items-center justify-center p-2 sm:p-3 gap-1 sm:gap-3">
