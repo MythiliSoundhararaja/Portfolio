@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import Snowfall from 'react-snowfall';  // Add this import
 
 // Mock UI components since we don't have the actual implementation
 const Card = ({ children, className = "" }) => (
@@ -64,23 +65,41 @@ export const Home = () => {
   ];
 
   return (
-    <div className="bg-white flex flex-col justify-center items-center w-full min-h-screen">
-      <div className="w-full max-w-[1728px] overflow-hidden">
+    <div className="relative bg-white flex flex-col justify-center items-center w-full min-h-screen">
+      {/* Snowfall background - full page coverage */}
+      <Snowfall 
+        color="rgba(255, 255, 255, 0.85)"
+        snowflakeCount={80}
+        speed={[0.5, 1.5]}
+        wind={[-0.5, 0.5]}
+        radius={[1, 4]}
+        style={{
+          position: 'fixed',
+          width: '100vw',
+          height: '100vh',
+          top: 0,
+          left: 0,
+          zIndex: 9999,
+          pointerEvents: 'none'
+        }}
+      />
+      
+      <div className="w-full max-w-[1728px] overflow-hidden relative z-10">
         {/* 🧭 Navigation Bar - Responsive & Clean */}
         <nav className="w-full flex justify-center pt-8 sm:pt-10 px-4 sm:px-6">
           <div className="w-full max-w-[700px] bg-black rounded-[60px] border border-[#524d4d] flex items-center justify-center p-2 sm:p-3 gap-1 sm:gap-3">
             {navItems.map((item, index) => (
               <Link
-              key={index}
-              to={item.path}
-              className={`flex-shrink-0 px-2 py-1 sm:px-4 sm:py-2 text-center whitespace-nowrap`}
-            >
+                key={index}
+                to={item.path}
+                className={`flex-shrink-0 px-2 py-1 sm:px-4 sm:py-2 text-center whitespace-nowrap`}
+              >
                 <span
-                className={`text-base sm:text-lg md:text-xl font-['Poppins',Helvetica] transition-colors duration-200 ${ 
-                  item.active
-                  ? "text-white font-bold"
-                  : "text-[#ababab] font-medium hover:text-white"
-                }`}
+                  className={`text-base sm:text-lg md:text-xl font-['Poppins',Helvetica] transition-colors duration-200 ${ 
+                    item.active
+                    ? "text-white font-bold"
+                    : "text-[#ababab] font-medium hover:text-white"
+                  }`}
                 >
                   {item.name}
                 </span>
@@ -163,11 +182,11 @@ export const Home = () => {
                 ML Engineer & UI/UX Designer
               </h3>
               <p className="font-['Poppins',Helvetica] font-normal text-gray-800 text-base sm:text-lg md:text-xl max-w-[734px] mx-auto lg:mx-0 px-2 sm:px-0">
-                I’m Mythili, a Machine Learning Engineer and UI/UX Designer who
+                I'm Mythili, a Machine Learning Engineer and UI/UX Designer who
                 loves building human-centered solutions. I enjoy working at the
                 intersection of design and intelligence — making technology both
-                smart and delightful. Whether it’s deep learning or a deep user
-                need, I’m always up for solving meaningful problems.
+                smart and delightful. Whether it's deep learning or a deep user
+                need, I'm always up for solving meaningful problems.
               </p>
             </div>
 
